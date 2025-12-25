@@ -1,0 +1,284 @@
+{
+  "name": "My workflow 12448",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "10mDuQMWD-tyjzgkaky3--kJnQvDThHnrl1JbS68TeMw",
+          "mode": "list",
+          "cachedResultName": "social media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10mDuQMWD-tyjzgkaky3--kJnQvDThHnrl1JbS68TeMw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10mDuQMWD-tyjzgkaky3--kJnQvDThHnrl1JbS68TeMw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8fa5e039-d0a8-4633-9e9b-a34da7d3790d",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "cujCo1cqHKRvm1Cv",
+          "name": "Google Sheets Trigger account 1678"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=summarize this article: {{ $json.Newslink }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c3ce1318-36a0-4c44-87b4-5dbb49430f95",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        144,
+        208
+      ],
+      "id": "66043b23-95a1-418c-8bfd-5612cfff3ae1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KrRMRlQ91fItqACN",
+          "name": "Google Gemini(PaLM) Api account 4175"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Assume the role of an industry expert and write a LinkedIn post based on a news article related to Artificial Intelligence.\n\nIMPORTANT CONSTRAINTS:\n- The final post MUST be under 2500 characters (including spaces).\n- Keep the post concise, professional, and readable.\n- Use short paragraphs and bullet points where helpful.\n- Do NOT include headings like \"LinkedIn Post\" or markdown symbols.\n- Avoid unnecessary background explanations.\n\nCONTENT GUIDELINES:\n- Start with a strong hook in 1–2 lines.\n- Summarize the key insight from the article.\n- Explain 2–3 important implications for businesses or professionals.\n- Connect the topic to current AI or industry trends.\n- End with a short engagement question to encourage discussion.\n\nSTYLE:\n- Professional and thought-leadership tone\n- Clear, crisp language suitable for LinkedIn\n- No emojis\n- No hashtags more than 3 (optional)\n\nEnsure the response strictly follows the character limit.\n\n {{ $('Google Sheets Trigger').item.json.Newslink }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        560,
+        -176
+      ],
+      "id": "f24183d7-bc7b-46aa-9c4f-396084b86d35",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        560,
+        0
+      ],
+      "id": "61414d1c-03ee-4e25-b3cf-0817acdd86ca",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KrRMRlQ91fItqACN",
+          "name": "Google Gemini(PaLM) Api account 4175"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "CmUF2hwURf",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        976,
+        -176
+      ],
+      "id": "d229b939-c9c7-4ec6-acb0-24cbd9f3d93e",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "mD05fltPT9jH70XW",
+          "name": "LinkedIn account 1148"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Draft an X post as an AI industry expert analyzing a key news article. The post should:\n\nDeliver sharp insights on the article's main points\nConnect to current AI trends\nSpark discussion with a thought-provoking question\nBe punchy and engaging\nEnd with a clear call to action\nLength: Within 30 words\n\nFocus: What matters most to the AI community. Make every word count.\nArticle summary: {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.8,
+      "position": [
+        560,
+        192
+      ],
+      "id": "eaf25870-142a-474f-a4ec-8579aef66e95",
+      "name": "X post content generator"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        560,
+        400
+      ],
+      "id": "daf140cf-3442-45c9-a9f3-293d2d20b84d",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KrRMRlQ91fItqACN",
+          "name": "Google Gemini(PaLM) Api account 4175"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        912,
+        192
+      ],
+      "id": "55e77af5-7505-4c37-aeb8-fea4608b2b75",
+      "name": "Create Tweet",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "4KPI72KwLVmryLVN",
+          "name": "X account 570"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "X post content generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "X post content generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "X post content generator": {
+      "main": [
+        [
+          {
+            "node": "Create Tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d737220f-7a57-4b62-ac31-a078be89b34b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "id": "9kBetqO7BkFXcjW9",
+  "tags": []
+}
